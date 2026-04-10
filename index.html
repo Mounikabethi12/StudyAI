@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyAI – AI Personalized Study Planning</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════ BACKGROUND ═══════════════════ -->
+<div class="bg-mesh"></div>
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav class="topnav" id="topnav">
+  <div class="nav-logo" onclick="showSection('home')">
+    <span class="logo-icon">⚡</span> StudyAI
+  </div>
+  <div class="nav-links">
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('howitworks')">How It Works</a>
+    <a onclick="showSection('login')">Login</a>
+    <a class="nav-cta" onclick="showSection('register')">Get Started</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showSection('home'); toggleMenu()">Home</a>
+  <a onclick="showSection('howitworks'); toggleMenu()">How It Works</a>
+  <a onclick="showSection('login'); toggleMenu()">Login</a>
+  <a onclick="showSection('register'); toggleMenu()">Get Started</a>
+</div>
+
+<!-- ═══════════════════ SECTION: HOME ═══════════════════ -->
+<section id="home" class="section active">
+  <div class="hero-container">
+    <div class="hero-badge"><i class="fas fa-brain"></i> AI-Powered Learning</div>
+    <h1 class="hero-title">
+      Study <span class="gradient-text">Smarter</span>,<br/>Not Harder
+    </h1>
+    <p class="hero-sub">
+      StudyAI builds your perfect personalized study plan in seconds — tailored to your subjects, schedule, and goals.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showSection('register')">
+        <i class="fas fa-rocket"></i> Start Free
+      </button>
+      <button class="btn-secondary" onclick="showSection('howitworks')">
+        <i class="fas fa-play-circle"></i> How It Works
+      </button>
+      <button class="btn-ghost" onclick="showSection('login')">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Students</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Subjects</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Success Rate</span></div>
+    </div>
+  </div>
+  <div class="hero-float-card">
+    <div class="float-card glass">
+      <i class="fas fa-calendar-check card-icon"></i>
+      <div>
+        <div class="card-title">Today's Plan</div>
+        <div class="card-sub">Mathematics · 2h · 9:00 AM</div>
+      </div>
+    </div>
+    <div class="float-card glass" style="animation-delay:.4s">
+      <i class="fas fa-fire card-icon accent2"></i>
+      <div>
+        <div class="card-title">7-Day Streak 🔥</div>
+        <div class="card-sub">Keep it up!</div>
+      </div>
+    </div>
+    <div class="float-card glass" style="animation-delay:.8s">
+      <i class="fas fa-chart-line card-icon accent3"></i>
+      <div>
+        <div class="card-title">Progress</div>
+        <div class="card-sub">68% of weekly target</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: LOGIN ═══════════════════ -->
+<section id="login" class="section">
+  <div class="auth-wrap">
+    <div class="auth-card glass">
+      <div class="auth-header">
+        <div class="auth-icon"><i class="fas fa-user-circle"></i></div>
+        <h2>Welcome Back</h2>
+        <p>Login to your StudyAI account</p>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••" />
+      </div>
+      <button class="btn-primary full" onclick="handleLogin()">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+      <div class="auth-switch">
+        Don't have an account?
+        <a onclick="showSection('register')">Register here</a>
+      </div>
+      <div class="auth-switch">
+        <a onclick="showSection('home')"><i class="fas fa-arrow-left"></i> Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: REGISTER ═══════════════════ -->
+<section id="register" class="section">
+  <div class="auth-wrap">
+    <div class="auth-card glass">
+      <div class="auth-header">
+        <div class="auth-icon"><i class="fas fa-user-plus"></i></div>
+        <h2>Create Account</h2>
+        <p>Join StudyAI and ace your exams</p>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" id="regName" placeholder="Your Name" />
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="regEmail" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="regPass" placeholder="Create a password" />
+      </div>
+      <button class="btn-primary full" onclick="handleRegister()">
+        <i class="fas fa-rocket"></i> Create Account & Start
+      </button>
+      <div class="auth-switch">
+        Already have an account?
+        <a onclick="showSection('login')">Login here</a>
+      </div>
+      <div class="auth-switch">
+        <a onclick="showSection('home')"><i class="fas fa-arrow-left"></i> Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: HOW IT WORKS ═══════════════════ -->
+<section id="howitworks" class="section">
+  <div class="hiw-container">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">How <span class="gradient-text">StudyAI</span> Works</h2>
+    <p class="section-sub">Four simple steps to your perfect study plan</p>
+    <div class="steps-grid">
+      <div class="step-card glass">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+        <h3>Sign Up</h3>
+        <p>Create your free account in seconds. No credit card required.</p>
+      </div>
+      <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+      <div class="step-card glass">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fas fa-edit"></i></div>
+        <h3>Enter Details</h3>
+        <p>Tell us about your subjects, schedule, and learning goals.</p>
+      </div>
+      <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+      <div class="step-card glass">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fas fa-brain"></i></div>
+        <h3>AI Generates Plan</h3>
+        <p>Our AI creates a custom day-by-day study plan just for you.</p>
+      </div>
+      <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+      <div class="step-card glass">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fas fa-chart-bar"></i></div>
+        <h3>Track Progress</h3>
+        <p>Follow your plan, mark tasks done, and watch your scores rise.</p>
+      </div>
+    </div>
+    <div class="hiw-actions">
+      <button class="btn-primary" onclick="showSection('register')">
+        <i class="fas fa-rocket"></i> Get Started Now
+      </button>
+      <button class="btn-ghost" onclick="showSection('home')">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: MULTI-STEP FORM ═══════════════════ -->
+<section id="planner" class="section">
+  <!-- Progress Bar -->
+  <div class="progress-wrap">
+    <div class="progress-bar-outer">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-steps">
+      <div class="ps" id="ps1"><span>1</span><label>Academic</label></div>
+      <div class="ps" id="ps2"><span>2</span><label>Schedule</label></div>
+      <div class="ps" id="ps3"><span>3</span><label>Goals</label></div>
+      <div class="ps" id="ps4"><span>4</span><label>Strengths</label></div>
+    </div>
+  </div>
+
+  <div class="planner-wrap">
+
+    <!-- STEP 1 -->
+    <div class="step-form glass" id="step1">
+      <h2><i class="fas fa-graduation-cap"></i> Academic Info</h2>
+      <p class="step-desc">Tell us about your academic background</p>
+      <div class="form-group">
+        <label>Degree / Program</label>
+        <input type="text" id="degree" placeholder="e.g. B.Sc Computer Science" />
+      </div>
+      <div class="form-group">
+        <label>Subjects (comma-separated)</label>
+        <input type="text" id="subjects" placeholder="e.g. Maths, Physics, Chemistry" />
+      </div>
+      <div class="form-group">
+        <label>Academic Level</label>
+        <div class="btn-group" id="levelGroup">
+          <button class="sel-btn" onclick="selectOne('levelGroup',this,'Beginner')">Beginner</button>
+          <button class="sel-btn" onclick="selectOne('levelGroup',this,'Intermediate')">Intermediate</button>
+          <button class="sel-btn" onclick="selectOne('levelGroup',this,'Advanced')">Advanced</button>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-ghost" onclick="showSection('home')"><i class="fas fa-home"></i> Home</button>
+        <button class="btn-primary" onclick="nextStep(1)">Next <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-form glass hidden" id="step2">
+      <h2><i class="fas fa-clock"></i> Your Schedule</h2>
+      <p class="step-desc">Help us fit the plan around your life</p>
+      <div class="form-group">
+        <label>Daily Study Hours</label>
+        <div class="btn-group" id="hoursGroup">
+          <button class="sel-btn" onclick="selectOne('hoursGroup',this,'1')">1h</button>
+          <button class="sel-btn" onclick="selectOne('hoursGroup',this,'2')">2h</button>
+          <button class="sel-btn" onclick="selectOne('hoursGroup',this,'3')">3h</button>
+          <button class="sel-btn" onclick="selectOne('hoursGroup',this,'4')">4h</button>
+          <button class="sel-btn" onclick="selectOne('hoursGroup',this,'5')">5h</button>
+          <button class="sel-btn" onclick="selectOne('hoursGroup',this,'6+')">6h+</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Preferred Time</label>
+        <div class="btn-group" id="timeGroup">
+          <button class="sel-btn" onclick="selectOne('timeGroup',this,'Morning')"><i class="fas fa-sun"></i> Morning</button>
+          <button class="sel-btn" onclick="selectOne('timeGroup',this,'Afternoon')"><i class="fas fa-cloud-sun"></i> Afternoon</button>
+          <button class="sel-btn" onclick="selectOne('timeGroup',this,'Evening')"><i class="fas fa-cloud-moon"></i> Evening</button>
+          <button class="sel-btn" onclick="selectOne('timeGroup',this,'Night')"><i class="fas fa-moon"></i> Night</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Study Style</label>
+        <div class="btn-group" id="styleGroup">
+          <button class="sel-btn" onclick="selectOne('styleGroup',this,'Visual')"><i class="fas fa-eye"></i> Visual</button>
+          <button class="sel-btn" onclick="selectOne('styleGroup',this,'Reading')"><i class="fas fa-book"></i> Reading</button>
+          <button class="sel-btn" onclick="selectOne('styleGroup',this,'Practice')"><i class="fas fa-pen"></i> Practice</button>
+          <button class="sel-btn" onclick="selectOne('styleGroup',this,'Mixed')"><i class="fas fa-random"></i> Mixed</button>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-ghost" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="btn-primary" onclick="nextStep(2)">Next <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-form glass hidden" id="step3">
+      <h2><i class="fas fa-bullseye"></i> Your Goals</h2>
+      <p class="step-desc">Set your targets for success</p>
+      <div class="form-group">
+        <label>Days to Prepare</label>
+        <div class="btn-group" id="daysGroup">
+          <button class="sel-btn" onclick="selectOne('daysGroup',this,'7')">7 Days</button>
+          <button class="sel-btn" onclick="selectOne('daysGroup',this,'14')">14 Days</button>
+          <button class="sel-btn" onclick="selectOne('daysGroup',this,'21')">21 Days</button>
+          <button class="sel-btn" onclick="selectOne('daysGroup',this,'30')">30 Days</button>
+          <button class="sel-btn" onclick="selectOne('daysGroup',this,'60')">60 Days</button>
+          <button class="sel-btn" onclick="selectOne('daysGroup',this,'90')">90 Days</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Target Score / Marks (%)</label>
+        <div class="btn-group" id="marksGroup">
+          <button class="sel-btn" onclick="selectOne('marksGroup',this,'60')">60%+</button>
+          <button class="sel-btn" onclick="selectOne('marksGroup',this,'70')">70%+</button>
+          <button class="sel-btn" onclick="selectOne('marksGroup',this,'80')">80%+</button>
+          <button class="sel-btn" onclick="selectOne('marksGroup',this,'90')">90%+</button>
+          <button class="sel-btn" onclick="selectOne('marksGroup',this,'95')">95%+</button>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-ghost" onclick="prevStep(3)"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="btn-primary" onclick="nextStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-form glass hidden" id="step4">
+      <h2><i class="fas fa-star"></i> Strengths & Weaknesses</h2>
+      <p class="step-desc">We'll prioritize your weak areas</p>
+      <div class="form-group">
+        <label>Weak Subjects <span class="hint">(comma-separated)</span></label>
+        <input type="text" id="weakSubjects" placeholder="e.g. Calculus, Organic Chemistry" />
+      </div>
+      <div class="form-group">
+        <label>Strong Subjects <span class="hint">(comma-separated)</span></label>
+        <input type="text" id="strongSubjects" placeholder="e.g. Physics, Programming" />
+      </div>
+      <div class="form-group">
+        <label>Extra Notes <span class="hint">(optional)</span></label>
+        <textarea id="notes" placeholder="Any special requirements or notes..."></textarea>
+      </div>
+      <div class="step-nav">
+        <button class="btn-ghost" onclick="prevStep(4)"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="btn-primary generate-btn" onclick="generatePlan()">
+          <i class="fas fa-magic"></i> Generate My Plan
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /planner-wrap -->
+</section>
+
+<!-- ═══════════════════ SECTION: STUDY PLAN OUTPUT ═══════════════════ -->
+<section id="planOutput" class="section">
+  <div class="output-container">
+    <div class="output-header">
+      <div class="output-badge"><i class="fas fa-check-circle"></i> Plan Ready!</div>
+      <h2>Your <span class="gradient-text">Personalized</span> Study Plan</h2>
+      <p id="outputGreeting">Here is your AI-generated study plan</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid" id="summaryCards"></div>
+
+    <!-- Motivation -->
+    <div class="motivation-card glass" id="motivationCard">
+      <i class="fas fa-quote-left quote-icon"></i>
+      <p id="motivationQuote"></p>
+      <span id="quoteAuthor"></span>
+    </div>
+
+    <!-- Daily Plan -->
+    <div class="plan-section">
+      <h3 class="plan-section-title"><i class="fas fa-calendar-alt"></i> Daily Study Plan</h3>
+      <div class="daily-plan" id="dailyPlan"></div>
+    </div>
+
+    <!-- Progress Tracker -->
+    <div class="plan-section">
+      <h3 class="plan-section-title"><i class="fas fa-tasks"></i> Progress Tracker</h3>
+      <div class="tracker-grid" id="progressTracker"></div>
+      <div class="tracker-summary">
+        <div class="ts-item">
+          <span id="completedCount">0</span>
+          <label>Completed</label>
+        </div>
+        <div class="ts-item">
+          <span id="totalCount">0</span>
+          <label>Total Tasks</label>
+        </div>
+        <div class="ts-item">
+          <span id="percentDone">0%</span>
+          <label>Progress</label>
+        </div>
+      </div>
+      <div class="overall-progress">
+        <div class="overall-bar">
+          <div class="overall-fill" id="overallFill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-actions">
+      <button class="btn-primary" onclick="window.print()">
+        <i class="fas fa-print"></i> Print Plan
+      </button>
+      <button class="btn-secondary" onclick="resetAll()">
+        <i class="fas fa-redo"></i> New Plan
+      </button>
+      <button class="btn-ghost" onclick="showSection('home')">
+        <i class="fas fa-home"></i> Home
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TOAST ═══════════════════ -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
